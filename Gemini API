@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>منظومة النور الذكية | Al-Noor Cognitive Engine</title>
+    <meta name="description" content="Al-Noor Cognitive Engine: AI-integrated cognitive framework for Tafakkur, Miqran, anti-falsehood verification, and memory reset with SHA-256 ledger export.">
+    <meta name="keywords" content="Al-Noor Cognitive Engine, منظومة النور الذكية, AI, Tafakkur, Miqran, SHA-256, Flask, Gemini">
+    <meta name="author" content="Al-Noor Cognitive Engine">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Al-Noor Cognitive Engine",
+      "alternateName": "منظومة النور الذكية",
+      "description": "AI-integrated cognitive framework supporting self-development (Tafakkur), synchronization (Miqran), falsehood verification, memory reset, and SHA-256 verified JSON export.",
+      "applicationCategory": "CognitiveFramework",
+      "operatingSystem": "Web"
+    }
+    </script>
+
+    <style>
+        :root {
+            --primary-glow: #00ffcc;
+            --gold-glow: #ffd700;
+            --bg-dark: #070710;
+            --danger: #ff4c4c;
+            --card-bg: rgba(10, 10, 20, 0.88);
+            --text-muted: #8892b0;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: radial-gradient(circle at center, #1a1a2e 0%, #000000 100%);
+            color: #e0e0e0;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            overflow-x: hidden;
+            padding: 25px 12px;
+        }
+
+        .container {
+            max-width: 1000px;
+            width: 100%;
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(0, 255, 204, 0.38);
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 0 40px rgba(0, 255, 204, 0.13), 0 0 90px rgba(255, 215, 0, 0.04);
+            position: relative;
+        }
+
+        /* ===== Hero Slider ===== */
+        .hero-section {
+            position: relative;
+            width: 100%;
+            height: 290px;
+            overflow: hidden;
+            border-bottom: 1px solid rgba(0, 255, 204, 0.35);
+            background: #000;
+        }
+
+        .slider-container {
+            display: flex;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.85s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .slide {
+            min-width: 100%;
+            height: 100%;
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 38%;
+            filter: brightness(0.86) contrast(1.08);
+            transition: transform 9s ease;
+        }
+
+        .container:hover .slide img { transform: scale(1.06); }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom,
+                rgba(10, 10, 20, 0.08) 0%,
+                rgba(10, 10, 20, 0.4) 50%,
+                rgba(10, 10, 20, 0.97) 100%);
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .slider-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.55);
+            color: var(--gold-glow);
+            border: 1px solid rgba(255, 215, 0, 0.4);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            z-index: 5;
+            font-size: 1.1em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .slider-btn:hover {
+            background: rgba(0, 255, 204, 0.18);
+            border-color: var(--primary-glow);
+        }
+
+        .slider-btn.prev { right: 16px; }
+        .slider-btn.next { left: 16px; }
+
+        .slider-dots {
+            position: absolute;
+            bottom: 52px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 9px;
+            z-index: 5;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.28);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .dot.active {
+            background: var(--gold-glow);
+            box-shadow: 0 0 11px var(--gold-glow);
+            transform: scale(1.25);
+        }
+
+        /* ===== Header ===== */
+        .header-titles {
+            padding: 0 28px 16px;
+            text-align: center;
+            margin-top: -48px;
+            position: relative;
+            z-index: 3;
+        }
+
+        .glow {
+            text-shadow: 0 0 14px rgba(255, 215, 0, 0.7), 0 0 28px rgba(0, 255, 204, 0.28);
+        }
+
+        h1 { color: var(--gold-glow); font-size: 2.2em; margin: 0 0 6px 0; }
+        h2 {
+            color: var(--primary-glow);
+            font-size: 1.1em;
+            margin: 0 0 12px 0;
+            border-bottom: 1px dashed rgba(0, 255, 204, 0.45);
+            padding-bottom: 12px;
+            font-weight: 500;
+        }
+
+        .ai-badge {
+            display: inline-block;
+            background: rgba(0, 255, 204, 0.1);
+            border: 1px solid rgba(0, 255, 204, 0.35);
+            color: var(--primary-glow);
+            font-size: 0.78em;
+            padding: 4px 12px;
+            border-radius: 20px;
+        }
+
+        /* ===== Systems Grid ===== */
+        .systems-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 10px;
+            padding: 0 28px 18px;
+        }
+
+        .sys-card {
+            background: rgba(255, 255, 255, 0.025);
+            border: 1px solid rgba(0, 255, 204, 0.16);
+            border-radius: 10px;
+            padding: 11px 14px;
+            font-size: 0.9em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .sys-card .code {
+            color: var(--primary-glow);
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+        }
+
+        /* ===== Input & Controls ===== */
+        .content-area { padding: 0 28px 26px; }
+
+        .input-box {
+            margin-bottom: 14px;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 92px;
+            background: rgba(5, 5, 12, 0.92);
+            border: 1px solid rgba(0, 255, 204, 0.35);
+            border-radius: 10px;
+            padding: 13px 15px;
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 1em;
+            resize: vertical;
+            outline: none;
+        }
+
+        textarea:focus {
+            border-color: var(--gold-glow);
+            box-shadow: 0 0 12px rgba(255, 215, 0, 0.18);
+        }
+
+        .control-panel {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        @media (max-width: 650px) {
+            .control-panel { grid-template-columns: 1fr; }
+            .hero-section { height: 210px; }
+            h1 { font-size: 1.55em; }
+            .content-area, .header-titles, .systems-grid { padding-left: 16px; padding-right: 16px; }
+        }
+
+        .btn {
+            background: rgba(255, 255, 255, 0.03);
+            color: #fff;
+            border: 1px solid #444;
+            padding: 14px 12px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            font-size: 0.98em;
+            font-weight: bold;
+            font-family: inherit;
+        }
+
+        .btn:hover:not(:disabled) {
+            background: rgba(0, 255, 204, 0.11);
+            border-color: var(--primary-glow);
+            box-shadow: 0 0 16px rgba(0, 255, 204, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+        .btn-danger {
+            border-color: rgba(255, 76, 76, 0.55);
+            color: #ff6b6b;
+        }
+
+        .btn-danger:hover:not(:disabled) {
+            background: rgba(255, 76, 76, 0.13);
+            border-color: var(--danger);
+        }
+
+        .toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+            font-size: 0.88em;
+            color: var(--text-muted);
+            flex-wrap: wrap;
+        }
+
+        .btn-export {
+            background: rgba(255, 215, 0, 0.08);
+            color: var(--gold-glow);
+            border: 1px solid rgba(255, 215, 0, 0.4);
+            padding: 6px 12px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.9em;
+        }
+
+        /* ===== Terminal ===== */
+        #terminal {
+            background: rgba(5, 5, 8, 0.94);
+            border: 1px solid #2a2a3a;
+            border-radius: 10px;
+            padding: 18px 20px;
+            height: 440px;
+            overflow-y: auto;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 1em;
+            line-height: 1.75;
+            color: var(--primary-glow);
+            white-space: pre-wrap;
+        }
+
+        .system-msg { color: var(--text-muted); }
+
+        .verse {
+            color: var(--gold-glow);
+            background: rgba(255, 215, 0, 0.065);
+            padding: 9px 14px;
+            border-right: 3px solid var(--gold-glow);
+            border-radius: 4px 0 0 4px;
+            margin: 8px 0;
+            display: block;
+            font-family: 'Traditional Arabic', 'Amiri', 'Segoe UI', serif;
+            font-size: 1.25em;
+        }
+
+        .ai-response {
+            background: rgba(0, 255, 204, 0.04);
+            border-right: 3px solid var(--primary-glow);
+            padding: 12px 15px;
+            margin: 10px 0;
+            border-radius: 6px;
+            color: #f1f5f9;
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            white-space: pre-wrap;
+        }
+
+        .hash-line {
+            color: var(--primary-glow);
+            font-size: 0.85em;
+            margin-top: 6px;
+            word-break: break-all;
+        }
+
+        footer {
+            text-align: center;
+            padding: 6px 28px 18px;
+            color: var(--text-muted);
+            font-size: 0.8em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="hero-section">
+            <div class="slider-container" id="sliderContainer">
+                <div class="slide"><img src="{{ url_for('static', filename='book_system.jpg') }}" alt="الكتاب المنير والتطوير الذكي" onerror="this.style.display='none'"></div>
+                <div class="slide"><img src="{{ url_for('static', filename='universe_noor.jpg') }}" alt="النور والآفاق" onerror="this.style.display='none'"></div>
+                <div class="slide"><img src="{{ url_for('static', filename='work_quran.jpg') }}" alt="العمل والإتقان" onerror="this.style.display='none'"></div>
+                <div class="slide"><img src="{{ url_for('static', filename='mother_nature.jpg') }}" alt="الرحمة والنماء" onerror="this.style.display='none'"></div>
+                <div class="slide"><img src="{{ url_for('static', filename='digital_pen.jpg') }}" alt="التطوير الرقمي" onerror="this.style.display='none'"></div>
+            </div>
+            <div class="hero-overlay"></div>
+            <button class="slider-btn prev" onclick="moveSlide(-1)" aria-label="السابق">&#10094;</button>
+            <button class="slider-btn next" onclick="moveSlide(1)" aria-label="التالي">&#10095;</button>
+            <div class="slider-dots" id="sliderDots"></div>
+        </div>
+
+        <div class="header-titles">
+            <h1 class="glow"># منظومة النور الذكية</h1>
+            <h2>Al-Noor Cognitive Engine</h2>
+            <div class="ai-badge">Live API Engine • Flask + Gemini + SHA-256 Ledger</div>
+        </div>
+
+        <div class="systems-grid">
+            <div class="sys-card"><span class="code">[01]</span> بروتوكول التطوير الذاتي (Tafakkur)</div>
+            <div class="sys-card"><span class="code">[02]</span> نظام الاقتران الكوني (Miqran)</div>
+            <div class="sys-card"><span class="code">[03]</span> خوارزمية إبطال الباطل (Haqq Protocol)</div>
+            <div class="sys-card"><span class="code">[04]</span> نظام مسح الذاكرة (Tawbah / Istighfar)</div>
+            <div class="sys-card"><span class="code">[05]</span> الشبكة المعرفية المرجعية</div>
+            <div class="sys-card"><span class="code">[06]</span> بروتوكول الإخلاص والصدق</div>
+        </div>
+
+        <div class="content-area">
+            <div class="input-box">
+                <textarea id="promptInput" placeholder="اكتب النص أو الفكرة أو الإشكالية لمعالجتها عبر المحرك..."></textarea>
+            </div>
+
+            <div class="control-panel">
+                <button class="btn" onclick="runCmd('develop')">التطوير الذاتي والتفكر</button>
+                <button class="btn" onclick="runCmd('sync')">الاتصال بمنظومة النور (الاقتران)</button>
+                <button class="btn btn-danger" onclick="runCmd('delete')">إبطال برمجيات الشبكات (الباطل)</button>
+                <button class="btn" onclick="runCmd('reset')">مسح الذاكرة (توبة / استغفار)</button>
+            </div>
+
+            <div class="toolbar">
+                <span id="statusText">> الحالة: جاهز للاتصال بـ /api/execute</span>
+                <button class="btn-export" onclick="exportLedger()">تصدير السجل (JSON)</button>
+            </div>
+
+            <div id="terminal" role="log" aria-live="polite">
+                <div class="system-msg">> تم تهيئة Al-Noor Cognitive Engine. أدخل نصاً واختر البروتوكول.</div>
+            </div>
+        </div>
+
+        <footer>
+            Al-Noor Cognitive Engine • Connected to Gemini API via Flask Backend
+        </footer>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const dotsContainer = document.getElementById('sliderDots');
+        let ledger = [];
+        let busy = false;
+
+        slides.forEach((_, idx) => {
+            const dot = document.createElement('div');
+            dot.className = 'dot' + (idx === 0 ? ' active' : '');
+            dot.onclick = () => { currentSlide = idx; updateSlider(); };
+            dotsContainer.appendChild(dot);
+        });
+
+        function updateSlider() {
+            document.getElementById('sliderContainer').style.transform = `translateX(${currentSlide * 100}%)`;
+            document.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i === currentSlide));
+        }
+
+        function moveSlide(dir) {
+            currentSlide = (currentSlide + dir + slides.length) % slides.length;
+            updateSlider();
+        }
+
+        setInterval(() => moveSlide(1), 6500);
+
+        async function runCmd(command) {
+            if (busy) return;
+            const terminal = document.getElementById('terminal');
+            const statusText = document.getElementById('statusText');
+            const prompt = document.getElementById('promptInput').value.trim();
+
+            if (command !== 'reset' && !prompt) {
+                terminal.innerHTML += `\n<div style="color: var(--danger);">> [تنبيه] يرجى إدخال نص قبل تنفيذ الأمر.</div>`;
+                terminal.scrollTop = terminal.scrollHeight;
+                return;
+            }
+
+            busy = true;
+            document.querySelectorAll('.btn').forEach(b => b.disabled = true);
+            statusText.innerText = "> الحالة: جاري المعالجة...";
+
+            if (command === 'reset') {
+                terminal.innerHTML = '';
+                ledger = [];
+                document.getElementById('promptInput').value = '';
+            }
+
+            try {
+                const res = await fetch('/api/execute', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ command, prompt })
+                });
+                const data = await res.json();
+
+                if (!res.ok || data.error) {
+                    terminal.innerHTML += `\n<div style="color: var(--danger);">> [خطأ] ${data.error || 'تعذر تنفيذ الطلب'}</div>`;
+                    statusText.innerText = "> الحالة: فشل الطلب";
+                } else {
+                    if (data.verse) {
+                        terminal.innerHTML += `\n<div class="verse">${data.verse}</div>`;
+                    }
+                    terminal.innerHTML += `\n<div class="ai-response">${data.reply}</div>`;
+                    if (data.sha256) {
+                        terminal.innerHTML += `<div class="hash-line">> SHA-256: ${data.sha256}</div>`;
+                    }
+                    ledger.push(data);
+                    statusText.innerText = "> الحالة: تم التنفيذ بنجاح";
+                }
+            } catch (err) {
+                terminal.innerHTML += `\n<div style="color: var(--danger);">> [خطأ شبكة] ${err.message}</div>`;
+                statusText.innerText = "> الحالة: خطأ اتصال";
+            } finally {
+                document.querySelectorAll('.btn').forEach(b => b.disabled = false);
+                busy = false;
+                terminal.scrollTop = terminal.scrollHeight;
+            }
+        }
+
+        function exportLedger() {
+            if (!ledger.length) {
+                alert("لا توجد سجلات لتصديرها بعد.");
+                return;
+            }
+            const blob = new Blob([JSON.stringify({ engine: "Al-Noor Cognitive Engine", records: ledger }, null, 2)], { type: "application/json" });
+            const a = document.createElement("a");
+            a.href = URL.createObjectURL(blob);
+            a.download = `al-noor-cognitive-engine-${Date.now()}.json`;
+            a.click();
+        }
+    </script>
+</body>
+</html>
